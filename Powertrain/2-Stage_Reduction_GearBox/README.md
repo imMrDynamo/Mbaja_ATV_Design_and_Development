@@ -1,52 +1,34 @@
 # 2-Stage Reduction Gearbox
 
-Reduction gearbox for our 4WD SAE mBAJA all-terrain vehicle (Honda GX430 engine → CVT → this gearbox → full-time 4WD).
+## What it does
+
+This gearbox sits between the CVT and the wheels. It **reduces the speed by 7 times and multiplies the torque by 7 times** (overall ratio 7.0 : 1). The engine and CVT spin too fast and give too little torque to drive the wheels directly, so the gearbox brings the speed down to what the wheels need and raises the torque to push the 260 kg vehicle up hills and through mud.
+
+The CVT ratio keeps changing between 3.10 : 1 (low ratio, for torque) and 0.91 : 1 (high ratio, for speed), and the gearbox multiplies whatever comes out of it by 7:
+
+| Condition | Engine | CVT ratio | Gearbox input | Gearbox output (to wheels) | Vehicle speed |
+|---|---|---|---|---|---|
+| **High torque**: launch, steep climb, mud | 2500 rpm, 27.7 Nm | 3.10 : 1 | 806 rpm, 85.9 Nm | **115 rpm, 601 Nm** | 12.3 km/h |
+| **High speed**: top speed on a straight | 3800 rpm, 22.4 Nm | 0.91 : 1 | 4176 rpm, 22.4 Nm | **597 rpm, 157 Nm** | 63.7 km/h |
+
+*(Torques are before gear losses, as used for design. 3800 rpm is the highest governor setting the BAJA SAEINDIA 2026 rulebook allows.)*
+
+## Separate drive to the rear and the front
+
+The vehicle is full-time 4WD, so the gearbox drives the rear and the front wheels through **two separate paths**. Both paths end at the same total reduction of **6.95 : 1** (nominally 7.0). This is needed because the front and rear wheels must turn at the same speed, or the tyres would fight each other.
+
+**Rear path (all reduction inside the gearbox):**
+
+Input shaft → **Stage 1: 19/49 teeth = 2.58 : 1** → intermediate shaft → **Stage 2: 23/62 teeth = 2.70 : 1** → rear axle
+
+Rear total = 2.58 × 2.70 = **6.95 : 1**. The gearbox output shaft *is* the solid rear axle.
+
+**Front path (reduction split between the gearbox and the front axle):**
+
+Input shaft → **Stage 1: 2.58 : 1** → intermediate shaft → **transfer bevels 26/26 = 1 : 1** (turns the drive towards the front) → prop shaft → **front crown pair 23/62 = 2.70 : 1** (at the front axle) → front wheels
+
+Front total = 2.58 × 1 × 2.70 = **6.95 : 1**
+
+So the rear gets both reductions inside the gearbox, while the front takes only the first reduction from the gearbox and gets the second one at the front axle. Keeping the final 2.70 reduction at the front axle means the prop shaft carries less torque, so it can be lighter.
 
 **Status:** designed and analysed, not yet built or tested.
-
-## Sections
-
-| Folder | What's inside |
-|---|---|
-| [Calculations](Calculations) | Python calculation script, step-by-step design log, calculation report (PDF) |
-| [Computer Aided Design](Computer_Aided_Design) | STEP and SOLIDWORKS models, renders |
-| [Finite Element Analysis](Finite_Element_Analysis) | FEA of the case and parts (in progress) |
-
-## Design summary
-
-| Item | Result |
-|---|---|
-| Layout | 2-stage spur gearbox, total 7.0 : 1. Output is a solid rear axle (no rear differential); front drive taken from the intermediate shaft through 1 : 1 bevels |
-| Design input torque | 27.7 Nm × CVT 3.10 = 85.87 Nm (shock × 1.5 = 128.8 Nm) |
-| Max input speed | 4176 rpm (3800 rpm governor ÷ 0.91) |
-| Stage 1 | 19/49 teeth, module 3, 29 mm face width |
-| Stage 2 | 23/62 teeth, module 3, 46 mm face width |
-| Spur gear margins | Bending S_F ≥ 1.66, contact S_H 1.27, life 231 h (target 100 h) |
-| Transfer bevels | 26/26, module 4, 20 mm face, life 257 h |
-| Front crown pair | 23/62, module 3.5, 23 mm face, life 233 h |
-| Shafts | Ø30 input, Ø35–40 intermediate, Ø40–50 axle, Ø35 transfer; DIN 5480 splines |
-| Lubrication | 80W-90 GL-5, about 0.6 L; efficiency about 0.977; oil 68–78 °C |
-| Case | 6061-T6 aluminium with steel bearing liners; about 28 kg (without front drive parts) |
-
-## Method
-
-- Spur gears: AGMA method (Shigley Ch. 14), carburized steel, Grade 1, quality Q8, Miner's-rule life over a 100 h duty cycle
-- Bevel gears: ISO 10300 form
-- Shafts: bending + torsion; bearings: L10 life from the duty cycle
-- Load cases include a rock strike and a landing shock, not just steady driving
-
-## Key design decision
-
-Endurance comes first. Widening the spur gears from 26/41 mm to 29/46 mm raised gear life from **102 h to 231 h** and improved the rock-strike margin, for about 0.8 kg more mass.
-
-## Open checks
-
-- Bevel stress limits to be checked against Shigley Ch. 15 / AGMA values
-- Bearing load ratings to be confirmed from the manufacturer's catalogue
-- CG height, wheelbase and track are assumed; the turning check with both axles locked needs the real vehicle numbers
-- FEA of the case not done yet
-
-Feedback is welcome: please open an issue.
-
----
-Piyush Bhattacharjee · Team Mech-Estremo Racing, NIT Agartala
