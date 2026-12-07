@@ -32,6 +32,6 @@ So the rear gets both reductions inside the gearbox, while the front takes only 
 
 ## The Power Transmission
 
-![Power flow from engine to wheels](powertrain_flow.png)
+<img width="1940" height="1000" alt="powertrain_flow" src="https://github.com/user-attachments/assets/ae80b93c-53db-4271-88b2-63b200a30ab6" />
 
 
