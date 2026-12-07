@@ -30,6 +30,8 @@ Front total = 2.58 × 1 × 2.70 = **6.95 : 1**
 
 So the rear gets both reductions inside the gearbox, while the front takes only the first reduction from the gearbox and gets the second one at the front axle. Keeping the final 2.70 reduction at the front axle means the prop shaft carries less torque, so it can be lighter.
 
+## The Power Transmission
+
 ![Power flow from engine to wheels](powertrain_flow.png)
 
 
