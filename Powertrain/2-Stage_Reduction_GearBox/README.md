@@ -9,7 +9,7 @@ The CVT ratio keeps changing between 3.10 : 1 (low ratio, for torque) and 0.91 :
 | Condition | Engine | CVT ratio | Gearbox input | Gearbox output (to wheels) | Vehicle speed |
 |---|---|---|---|---|---|
 | **High torque**: launch, steep climb, mud | 2500 rpm, 27.7 Nm | 3.10 : 1 | 806 rpm, 85.9 Nm | **115 rpm, 601 Nm** | 12.3 km/h |
-| **High speed**: top speed on a straight | 3800 rpm, 22.4 Nm | 0.91 : 1 | 4176 rpm, 22.4 Nm | **597 rpm, 157 Nm** | 63.7 km/h |
+| **High speed**: top speed on a straight | 3600 rpm, 22.4 Nm | 0.91 : 1 | 4176 rpm, 22.4 Nm | **597 rpm, 157 Nm** | 63.7 km/h |
 
 
 ### Separate drive to the rear and the front
